@@ -1,0 +1,27 @@
+# Core (library matching + commercial API providers). No heavy deps.
+requests>=2.28
+# Parameter-exact synthesis (synth_* and compose) uses numpy arrays.
+numpy>=1.24
+
+# --- Generation backends: install only what you use ---
+
+# Open-source local (DEFAULT, non-commercial cc-by-nc-4.0). GPU recommended.
+# pip install audiocraft torch torchaudio
+#   AudioGen:  facebook/audiogen-medium  (16 kHz, text-to-sound)
+
+# Alternative open-source local model:
+# pip install git+https://github.com/declare-lab/tango.git
+#   Tango2:    declare-lab/tango2  (cc-by-nc-sa-4.0; Apache-2.0 code)
+
+# Commercial API providers (no local GPU needed):
+#   Sonilo      -> set SONILO_API_KEY      (Shutterstock-licensed, commercial-safe)
+#   ElevenLabs  -> set ELEVENLABS_API_KEY  (royalty-free per plan)
+
+# Semantic (embedding) matching — optional, heavy. Enables `build_index.py` + `--semantic`.
+# For Chinese-heavy libraries use: paraphrase-multilingual-MiniLM-L12-v2
+# pip install sentence-transformers
+
+# Connector / local CLI bridges (no Python dep — needs the binary on PATH):
+#   芒果灵创 mglc  -> set MGLC_CMD      (e.g. mglc)
+#   AE互联 bridge  -> set CONNECTOR_CMD (Agent normally calls the connector directly)
+
