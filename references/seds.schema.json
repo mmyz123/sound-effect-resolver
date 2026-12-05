@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sound Effect Design Scheme (SEDS)",
+  "description": "开发 agent 产出、交给 sound-effect-resolver 消费的音效设计方案结构。详见 agent-input-spec.md。",
+  "type": "object",
+  "required": ["module", "sfx"],
+  "additionalProperties": true,
+  "properties": {
+    "module": {
+      "type": "object",
+      "required": ["name", "platform", "defaults"],
+      "additionalProperties": true,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "platform": { "type": "string", "enum": ["mobile", "desktop", "web", "game", "other"] },
+        "version": { "type": "string", "description": "设计方案版本号" },
+        "source": { "type": "string", "description": "来源设计文档名" },
+        "defaults": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "sample_rate": { "type": "integer", "minimum": 8000, "maximum": 192000, "default": 48000 },
+            "channels": { "type": "string", "enum": ["mono", "stereo"], "default": "mono" },
+            "true_peak_db": { "type": "number", "maximum": 0, "default": -1.0 },
+            "format": { "type": "string", "enum": ["wav", "ogg"], "default": "wav" },
+            "container": { "type": "string", "description": "人类可读的容器约定说明" },
+            "attack_max_ms": { "type": "number", "minimum": 0 },
+            "tail_silence_ms": { "type": "number", "minimum": 0 },
+            "tail_floor_dbfs": { "type": "number", "maximum": 0 },
+            "dc_max_pct_fs": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "sfx": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "trigger", "intent", "category", "license"],
+        "additionalProperties": true,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "trigger": { "type": "string", "minLength": 1 },
+          "intent": {
+            "type": "string",
+            "enum": ["confirm", "success", "warning", "error", "alert", "prompt", "transition", "ambient"]
+          },
+          "category": {
+            "type": "string",
+            "enum": ["ui", "alert", "gameplay", "ambient", "feedback", "other"]
+          },
+          "tier": { "type": "string", "description": "设计分组/梯队标签（如 'first', 'tick'），仅用于组织" },
+          "kind": {
+            "type": "string",
+            "enum": ["struck", "glide", "bell", "airflow"],
+            "description": "合成类型。缺省时按 timbre 走偏音/振荡器合成；给出时派发到对应合成器。"
+          },
+          "wave": {
+            "type": "string",
+            "enum": ["sine", "triangle", "square", "saw", "noise", "marimba", "wood", "bell"],
+            "description": "振荡器波形；为兼容既有设计，也接受音色名 marimba/wood/bell"
+          },
+          "onsets_ms": {
+            "type": "array",
+            "items": { "type": "number", "minimum": 0 },
+            "description": "多音序列的逐音起点（毫秒），kind=struck/bell 时使用"
+          },
+          "t60_list": {
+            "type": "array",
+            "items": { "type": "number", "minimum": 0 },
+            "description": "逐音独立混响衰减 T60（毫秒），缺省用 envelope.decay_ms"
+          },
+          "license": {
+            "type": "string",
+            "enum": ["commercial_safe", "royalty_free", "any"]
+          },
+          "timbre": {
+            "type": "string",
+            "enum": ["marimba", "bell", "sine", "triangle", "square", "noise", "bandpass", "wood", "metal", "custom"]
+          },
+          "pitch": {
+            "type": "string",
+            "description": "音名(如 C5) 或频率(如 523.25Hz)；序列用 C5->E5->G5 或 C5→E5→G5（两种箭头均可，合成器等价处理）"
+          },
+          "contour": { "type": "string", "enum": ["up", "down", "v-shape", "flat", "none"] },
+          "envelope": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "attack_ms": { "type": "number", "minimum": 0 },
+              "decay_ms": { "type": "number", "minimum": 0 },
+              "sustain_ms": { "type": "number", "minimum": 0 },
+              "release_ms": { "type": "number", "minimum": 0 }
+            }
+          },
+          "duration_ms": { "type": "number", "minimum": 1 },
+          "loudness_lufs": { "type": "number", "minimum": -70, "maximum": 0 },
+          "true_peak_db": { "type": "number", "maximum": 0 },
+          "channel": { "type": "string", "enum": ["mono", "stereo"] },
+          "sample_rate": { "type": "integer", "minimum": 8000, "maximum": 192000 },
+          "throttle_ms": { "type": "integer", "minimum": 0, "description": "调用方节流间隔（元数据，不影响合成）" },
+          "fallback": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "note": "13 entries are REAL Kenney CC0 audio (public-domain, commercial-safe), fetched from Kenney Interface/Impact/Sci-Fi/RPG Audio community mirrors. 5 ambient/animal entries (ambient_rain, ambient_wind, ambient_fire, animal_dog_bark, animal_cat_meow) remain synthesized placeholders — Kenney has no nature/animal packs; replace them with CC0 files by dropping real audio at library/sounds/<id>.wav (see references/cc0-sources.md).",
+  "sounds": [
+    {
+      "id": "ui_click_confirm",
+      "file": "sounds/ui_click_confirm.wav",
+      "sceneTags": [
+        "ui",
+        "click",
+        "confirm",
+        "button"
+      ],
+      "keywords": [
+        "click",
+        "tap",
+        "confirm",
+        "button",
+        "ui",
+        "确定",
+        "点击"
+      ],
+      "prompt": "a soft UI click confirmation sound",
+      "license": "commercial_safe",
+      "duration": 0.3,
+      "priority": 1,
+      "source": "Kenney Interface Sounds (CC0) — click_001.wav"
+    },
+    {
+      "id": "ui_error_buzz",
+      "file": "sounds/ui_error_buzz.wav",
+      "sceneTags": [
+        "ui",
+        "error",
+        "alert",
+        "buzz"
+      ],
+      "keywords": [
+        "error",
+        "fail",
+        "alert",
+        "buzz",
+        "警告",
+        "失败"
+      ],
+      "prompt": "a short error buzz",
+      "license": "commercial_safe",
+      "duration": 0.4,
+      "priority": 1,
+      "source": "Kenney Interface Sounds (CC0) — error_001.wav"
+    },
+    {
+      "id": "ui_notification",
+      "file": "sounds/ui_notification.wav",
+      "sceneTags": [
+        "ui",
+        "notify",
+        "message",
+        "chime"
+      ],
+      "keywords": [
+        "notification",
+        "message",
+        "ping",
+        "chime",
+        "通知",
+        "提示",
+        "提示音"
+      ],
+      "prompt": "a gentle notification chime",
+      "license": "commercial_safe",
+      "duration": 0.8,
+      "priority": 1,
+      "source": "Kenney Interface Sounds (CC0) — open_001.wav"
+    },
+    {
+      "id": "ui_success",
+      "file": "sounds/ui_success.wav",
+      "sceneTags": [
+        "ui",
+        "success",
+        "complete",
+        "confirm"
+      ],
+      "keywords": [
+        "success",
+        "complete",
+        "done",
+        "positive",
+        "成功",
+        "完成"
+      ],
+      "prompt": "a bright positive success chime",
+      "license": "commercial_safe",
+      "duration": 0.6,
+      "priority": 1,
+      "source": "Kenney Interface Sounds (CC0) — confirmation_001.wav"
+    },
+    {
+      "id": "ui_hover",
+      "file": "sounds/ui_hover.wav",
+      "sceneTags": [
+        "ui",
+        "hover",
+        "highlight",
+        "focus"
+      ],
+      "keywords": [
+        "hover",
+        "highlight",
+        "focus",
+        "mouseover",
+        "悬停"
+      ],
+      "prompt": "a subtle UI hover tick",
+      "license": "commercial_safe",
+      "duration": 0.15,
+      "priority": 1,
+      "source": "Kenney Interface Sounds (CC0) — tick_001.wav"
+    },
+    {
+      "id": "ui_toggle",
+      "file": "sounds/ui_toggle.wav",
+      "sceneTags": [
+        "ui",
+        "toggle",
+        "switch",
+        "onoff"
+      ],
+      "keywords": [
+        "toggle",
+        "switch",
+        "on",
+        "off",
+        "开关",
+        "切换"
+      ],
+      "prompt": "a small UI toggle switch sound",
+      "license": "commercial_safe",
+      "duration": 0.2,
+      "priority": 1,
+      "source": "Kenney Interface Sounds (CC0) — toggle_001.wav"
+    },
+    {
+      "id": "ui_typing",
+      "file": "sounds/ui_typing.wav",
+      "sceneTags": [
+        "ui",
+        "typing",
+        "key",
+        "text"
+      ],
+      "keywords": [
+        "typing",
+        "key",
+        "keyboard",
+        "text",
+        "打字",
+        "键盘"
+      ],
+      "prompt": "a soft mechanical keyboard key press",
+      "license": "commercial_safe",
+      "duration": 0.1,
+      "priority": 1,
+      "source": "Kenney Interface Sounds (CC0) — click_003.wav"
+    },
+    {
+      "id": "game_coin",
+      "file": "sounds/game_coin.wav",
+      "sceneTags": [
+        "game",
+        "coin",
+        "pickup",
+        "currency"
+      ],
+      "keywords": [
+        "coin",
+        "pickup",
+        "currency",
+        "money",
+        "金币",
+        "收集"
+      ],
+      "prompt": "a classic coin pickup ping",
+      "license": "commercial_safe",
+      "duration": 0.4,
+      "priority": 1,
+      "source": "Kenney RPG Audio (CC0) — handle_coins.ogg"
+    },
+    {
+      "id": "game_powerup",
+      "file": "sounds/game_powerup.wav",
+      "sceneTags": [
+        "game",
+        "powerup",
+        "boost",
+        "reward"
+      ],
+      "keywords": [
+        "powerup",
+        "boost",
+        "reward",
+        "upgrade",
+        "升级",
+        "奖励"
+      ],
+      "prompt": "an ascending power-up arpeggio",
+      "license": "commercial_safe",
+      "duration": 0.8,
+      "priority": 1,
+      "source": "Kenney Sci-Fi Sounds (CC0) — force_field_000.ogg"
+    },
+    {
+      "id": "game_laser",
+      "file": "sounds/game_laser.wav",
+      "sceneTags": [
+        "game",
+        "laser",
+        "shoot",
+        "weapon"
+      ],
+      "keywords": [
+        "laser",
+        "shoot",
+        "weapon",
+        "pew",
+        "激光",
+        "射击"
+      ],
+      "prompt": "a short sci-fi laser shot",
+      "license": "commercial_safe",
+      "duration": 0.3,
+      "priority": 1,
+      "source": "Kenney Sci-Fi Sounds (CC0) — laser_large_000.ogg"
+    },
+    {
+      "id": "game_jump",
+      "file": "sounds/game_jump.wav",
+      "sceneTags": [
+        "game",
+        "jump",
+        "hop",
+        "move"
+      ],
+      "keywords": [
+        "jump",
+        "hop",
+        "move",
+        "bounce",
+        "跳跃"
+      ],
+      "prompt": "a bouncy jump blip",
+      "license": "commercial_safe",
+      "duration": 0.3,
+      "priority": 1,
+      "source": "Kenney Impact Sounds (CC0) — impact_generic_light_000.ogg"
+    },
+    {
+      "id": "impact_hit",
+      "file": "sounds/impact_hit.wav",
+      "sceneTags": [
+        "impact",
+        "hit",
+        "punch",
+        "melee"
+      ],
+      "keywords": [
+        "hit",
+        "punch",
+        "melee",
+        "thud",
+        "打击",
+        "重击"
+      ],
+      "prompt": "a solid impact hit",
+      "license": "commercial_safe",
+      "duration": 0.3,
+      "priority": 1,
+      "source": "Kenney Impact Sounds (CC0) — impact_punch_heavy_000.ogg"
+    },
+    {
+      "id": "impact_explosion",
+      "file": "sounds/impact_explosion.wav",
+      "sceneTags": [
+        "impact",
+        "explosion",
+        "boom",
+        "blast"
+      ],
+      "keywords": [
+        "explosion",
+        "boom",
+        "blast",
+        "爆炸"
+      ],
+      "prompt": "a distant explosion with a low boom",
+      "license": "commercial_safe",
+      "duration": 2.0,
+      "priority": 1,
+      "source": "Kenney Sci-Fi Sounds (CC0) — low_frequency_explosion_000.ogg"
+    },
+    {
+      "id": "ambient_rain",
+      "file": "sounds/ambient_rain.wav",
+      "sceneTags": [
+        "ambient",
+        "ambience",
+        "rain",
+        "nature",
+        "loop"
+      ],
+      "keywords": [
+        "rain",
+        "storm",
+        "nature",
+        "ambience",
+        "环境",
+        "雨"
+      ],
+      "prompt": "soft rain ambience",
+      "license": "non_commercial",
+      "duration": 10.0,
+      "priority": 1,
+      "source": "PLACEHOLDER (synthesized) — replace with real CC0; drop a file at library/sounds/ambient_rain.wav (see references/cc0-sources.md)",
+      "placeholder": true
+    },
+    {
+      "id": "ambient_wind",
+      "file": "sounds/ambient_wind.wav",
+      "sceneTags": [
+        "ambient",
+        "ambience",
+        "wind",
+        "nature",
+        "loop"
+      ],
+      "keywords": [
+        "wind",
+        "breeze",
+        "nature",
+        "ambience",
+        "风",
+        "环境"
+      ],
+      "prompt": "gentle wind ambience",
+      "license": "non_commercial",
+      "duration": 10.0,
+      "priority": 1,
+      "source": "PLACEHOLDER (synthesized) — replace with real CC0; drop a file at library/sounds/ambient_wind.wav (see references/cc0-sources.md)",
+      "placeholder": true
+    },
+    {
+      "id": "ambient_fire",
+      "file": "sounds/ambient_fire.wav",
+      "sceneTags": [
+        "ambient",
+        "fire",
+        "flame",
+        "loop"
+      ],
+      "keywords": [
+        "fire",
+        "flame",
+        "campfire",
+        "火",
+        "火焰"
+      ],
+      "prompt": "crackling campfire loop",
+      "license": "non_commercial",
+      "duration": 8.0,
+      "priority": 1,
+      "source": "PLACEHOLDER (synthesized) — replace with real CC0; drop a file at library/sounds/ambient_fire.wav (see references/cc0-sources.md)",
+      "placeholder": true
+    },
+    {
+      "id": "animal_dog_bark",
+      "file": "sounds/animal_dog_bark.wav",
+      "sceneTags": [
+        "animal",
+        "dog",
+        "bark",
+        "pet"
+      ],
+      "keywords": [
+        "dog",
+        "bark",
+        "pet",
+        "woof",
+        "狗",
+        "吠"
+      ],
+      "prompt": "a single dog bark",
+      "license": "non_commercial",
+      "duration": 0.6,
+      "priority": 1,
+      "source": "PLACEHOLDER (synthesized) — replace with real CC0; drop a file at library/sounds/animal_dog_bark.wav (see references/cc0-sources.md)",
+      "placeholder": true
+    },
+    {
+      "id": "animal_cat_meow",
+      "file": "sounds/animal_cat_meow.wav",
+      "sceneTags": [
+        "animal",
+        "cat",
+        "meow",
+        "pet"
+      ],
+      "keywords": [
+        "cat",
+        "meow",
+        "pet",
+        "猫",
+        "喵"
+      ],
+      "prompt": "a short cat meow",
+      "license": "non_commercial",
+      "duration": 0.7,
+      "priority": 1,
+      "source": "PLACEHOLDER (synthesized) — replace with real CC0; drop a file at library/sounds/animal_cat_meow.wav (see references/cc0-sources.md)",
+      "placeholder": true
+    }
+  ]
+}

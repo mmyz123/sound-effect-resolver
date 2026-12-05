@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build / release artifacts
+*.skill
+*.zip
+
+# Local scratch outputs
+/_*.json
+/_*.md
+/_*.svg
+.synth_cache.json
+library/bank_cache/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.log

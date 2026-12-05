@@ -1,0 +1,13 @@
+id,target_lufs,ffmpeg_lufs,drift_db,ffmpeg_tp,target_tp,result
+ui_switch_on,-30.0,-30.17,-0.17,-13.37,-2.0,PASS
+ui_switch_off,-30.0,-30.16,-0.16,-12.05,-2.0,PASS
+ui_tab_switch,-32.0,-32.03,-0.03,-18.05,-3.0,PASS
+ui_dialog_open,-28.0,-27.99,0.01,-10.66,-2.0,PASS
+ui_dialog_close,-28.0,-27.99,0.01,-8.9,-2.0,PASS
+ui_theme_change,-18.0,-18.0,0.0,-4.16,-1.5,PASS
+ui_snap,-28.0,-27.99,0.01,-13.17,-2.0,PASS
+ui_batch_done,-18.0,-17.99,0.01,-4.93,-1.5,PASS
+ui_split_on,-20.0,-20.1,-0.1,-3.93,-2.0,PASS
+ui_split_off,-20.0,-20.12,-0.12,-4.19,-2.0,PASS
+sfx_external_trigger,-18.0,-17.99,0.01,-3.28,-1.5,PASS
+ui_permission_denied,-20.0,-20.0,0.0,-6.07,-2.0,PASS
