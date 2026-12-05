@@ -52,4 +52,4 @@ python scripts/mcp_server.py --http 127.0.0.1:8765 --token <token>   # loopback 
 - [`references/optimization-roadmap.md`](references/optimization-roadmap.md) — 优化路线与落地状态
 - [`references/cc0-sources.md`](references/cc0-sources.md) — 音效资源来源与许可
 
-本项目以 [CC0 1.0 Universal](LICENSE) 发布（公共领域贡献，可自由使用、修改、商用，无需署名）。音效资源来源见 `references/cc0-sources.md`；第三方素材仍以其各自许可为准。
+本项目以 [MIT License](LICENSE) 发布（可自由使用、修改、商用，需保留版权与许可声明）。音效资源来源见 `references/cc0-sources.md`；第三方素材仍以其各自许可为准。
