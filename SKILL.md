@@ -774,8 +774,8 @@ Output is a JSON result on stdout: `{source, path, score, license, provider}`.
 - `scripts/download_samples.py` — fill `library/sounds/` with audio: scene-appropriate procedural placeholders (offline default; timbre auto-selected per entry — click / noise-burst / bell / ambient / animal-sweep / buzzer), `--manifest` real CC0 URLs, `--ingest <dir>` a local SFX pack, `--force` re-synth, or `--check` verification.
 - `scripts/smoke_test.py` — one-shot offline regression: synthetic acquire → library hit → generate+write-back → commercial gate → rebuild-embeddings degradation → offline provider → get_sfx delivery. Prints PASS/FAIL, exits non-zero on failure.
 - `scripts/project_check.py` — repository consistency audit: runtime, script syntax, unused and missing imports, MCP registry, CLI routes, SKILL.md tool list, regression baseline, section numbering, `.skill` package contents and user-level copy hashes. Run after every tool/doc change or add `--json` for CI.
-- `scripts/desktop_ui.py` — standalone Tk desktop console (a real OS window, not an in-agent widget): feature catalog / sound library / generated packs / system info views, waveform preview and playback. Reads `references/feature-catalog.json` and `references/ads.json`.
-- `scripts/launch_ui.py` — launcher that probes interpreters for tkinter (+numpy) and re-execs `desktop_ui.py`; `launch(tab, select)` is the agent entry point (MCP `open_console` / `sfx.py launch_ui`): it focuses an already-running console and switches its view instead of opening a second window; `--check`/`--status`/`--close` for probing and control.
+- `scripts/launch_ui.py` — launcher for the standalone WPF console in `app/`; `launch(tab, select)` is the agent entry point (MCP `open_console` / `sfx.py launch_ui`): it focuses an already-running console and switches its view instead of opening a second window; `--build`/`--status`/`--close` for build and control.
+- `app/` — WPF desktop console (native window, software rendered): feature overview, sound library, generated packs and system info, with waveform preview and WAV playback. Reads `references/feature-catalog.json`.
 
 ## Library schema
 

@@ -8,6 +8,10 @@ env/
 .mypy_cache/
 .pytest_cache/
 
+# ---- .NET build output ----
+app/bin/
+app/obj/
+
 # ---- Build / release artifacts ----
 *.skill
 *.zip

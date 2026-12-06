@@ -2281,15 +2281,17 @@ def main():
     # --- AS: standalone console + agent launcher ---
     try:
         import launch_ui as LU
-        import desktop_ui as DUI
         import mcp_server as MCP9
 
         check("AS1 console exposes the four views",
-              set(DUI.TABS) == {"overview", "library", "specs", "system"},
-              ",".join(DUI.TABS))
+              set(LU.TABS) == {"overview", "library", "specs", "system"},
+              ",".join(LU.TABS))
 
-        check("AS2 launcher picks a tkinter-capable interpreter",
-              bool(LU.pick_interpreter()[0]), str(LU.pick_interpreter()[0]))
+        check("AS2 launcher points at the WPF console project",
+              LU.PROJECT.endswith("SfxConsole.csproj")
+              and os.path.isfile(LU.PROJECT)
+              and LU.EXE.endswith("SfxConsole.exe"),
+              os.path.basename(LU.PROJECT))
 
         check("AS3 open_console is a registered MCP tool",
               "open_console" in MCP9.TOOLS and
@@ -2320,9 +2322,27 @@ def main():
               SFX5.route("打开界面看看")["tool"] == "launch_ui",
               SFX5.route("open console")["tool"])
 
-        check("AS7 ad slots stay data-driven and off by default",
-              DUI.load_json(DUI.ADS_PATH, {}).get("preroll", {}).get("enabled")
-              is False, "preroll OFF")
+        # The console is a native WPF app; its XAML and view sources must exist.
+        app_dir = os.path.join(ROOT, "app")
+        needed = ["App.xaml", "App.xaml.cs", "MainWindow.xaml",
+                  "MainWindow.xaml.cs", "AgentBridge.cs", "Data.cs",
+                  "Themes/Tokens.xaml", "Views/OverviewPage.cs",
+                  "Views/LibraryPage.cs", "Views/SpecsPage.cs",
+                  "Views/SystemPage.cs", "Views/CheckWindow.cs",
+                  "Controls/WaveformView.cs", "Audio/Audio.cs"]
+        missing = [f for f in needed
+                   if not os.path.isfile(os.path.join(app_dir, f))]
+        check("AS7 WPF console sources are complete",
+              not missing, "missing: " + ", ".join(missing) if missing else "14 files")
+
+        app_xaml = open(os.path.join(app_dir, "App.xaml.cs"), encoding="utf-8").read()
+        check("AS8 console forces software rendering",
+              "SoftwareOnly" in app_xaml, "RenderMode.SoftwareOnly")
+
+        bridge = open(os.path.join(app_dir, "AgentBridge.cs"), encoding="utf-8").read()
+        check("AS9 console polls the agent command channel",
+              "sfx_console_cmd.json" in bridge and "DispatcherTimer" in bridge
+              and "__quit__" in bridge, "bridge present")
     except Exception as e:
         check("AS standalone console", False, str(e))
 

@@ -11,7 +11,7 @@
 - 精确合成：SEDS → 多引擎分发 → 24-bit WAV / OGG / Android raw，带响度与真峰值校验。
 - 完整质量链：LUFS/dBTP、T60、BWF metadata、可听度、故障注入、伪影检测、A/B 置信度等。
 - 136 个 MCP 工具 + 129 条中英文意图路由，可由 Agent 直接调用。
-- 自检闭环：`smoke_test.py`（285 项回归）+ `project_check.py`（10 项一致性检查）。
+- 自检闭环：`smoke_test.py`（287 项回归）+ `project_check.py`（10 项一致性检查）。
 
 ## 目录
 
@@ -72,8 +72,8 @@ python scripts/mcp_server.py --http 127.0.0.1:8765 --token <token>   # loopback 
 一个独立于 Agent 的 Tk 桌面窗口，用于查看产物与项目信息 —— 不是聊天内嵌面板：
 
 ```bash
-python scripts/launch_ui.py          # 自动挑选带 tkinter 的 Python 启动（推荐）
-python scripts/desktop_ui.py         # 直接用当前 Python 启动（需 tkinter）
+python scripts/launch_ui.py          # 启动（首次会自动编译 app/）
+python scripts/launch_ui.py --build  # 只编译不启动
 ```
 
 四个视图：**功能总览**（10 个功能域/亮点/脚本）、**音效库**（18 条真实音效 + 260 条程序化目录，可搜索/看波形/播放/即时渲染试听）、**生成产物**（`specs_output/` 树形浏览与试听）、**系统信息**（规模统计、依赖探测、自检命令）。播放前会按配置插入贴片广告。
@@ -114,7 +114,7 @@ pyproject.toml       元数据与依赖声明
 requirements.txt     核心依赖清单
 LICENSE              MIT 许可
 scripts/             全部工具脚本（MCP 服务、CLI 路由、合成/分析/交付链）
-                     含 desktop_ui.py / launch_ui.py（独立桌面控制台）
+                     含 launch_ui.py（启动器）
 references/          深度文档 + 机器可读 schema + feature-catalog.json / ads.json
 designs/             SEDS 设计文档（唯一真相源）
 library/             音效库索引、程序化目录、声音文件
@@ -128,7 +128,7 @@ specs_output/        已生成的音效包（master / delivery / android_raw）
 
 ```bash
 python scripts/project_check.py --no-copy   # 10 项一致性自检，需 numpy
-python scripts/smoke_test.py                # 285 项回归，需 numpy
+python scripts/smoke_test.py                # 287 项回归，需 numpy
 pre-commit install                          # 可选：提交前自动跑上述门禁
 ```
 
