@@ -5,7 +5,8 @@
 Checks the things that silently drift when tools are added: script syntax,
 MCP registry completeness, CLI route targets, SKILL.md tool enumeration,
 regression baseline constant, section numbering, .skill package contents and
-the installed user-level copy. No network, no third-party dependencies.
+the installed user-level copy. No network; numpy is required because the
+registry check imports mcp_server.
 """
 
 import argparse

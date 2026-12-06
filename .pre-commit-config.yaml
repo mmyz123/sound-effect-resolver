@@ -1,0 +1,17 @@
+# Local-only hooks. No remote repositories are fetched, so this works offline.
+# Install once with: pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: project-check
+        name: repository consistency (10 checks)
+        entry: python scripts/project_check.py --no-copy
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: py-compile
+        name: byte-compile scripts
+        entry: python -m compileall -q scripts
+        language: system
+        pass_filenames: false
+        always_run: true
