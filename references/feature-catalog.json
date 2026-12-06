@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "title": "Sound Effect Resolver 功能总览",
+  "note": "Machine-readable feature catalog consumed by the standalone desktop console. Scripts are relative to scripts/.",
+  "stats": {
+    "mcp_tools": 136,
+    "cli_routes": 129,
+    "regression_checks": 278,
+    "consistency_checks": 10,
+    "procedural_designs": 260,
+    "library_clips": 18
+  },
+  "domains": [
+    {
+      "id": "resolve-core",
+      "name": "选音主链",
+      "summary": "按意图挑音效：库优先 → 程序化目录 → 离线合成，结果可写回缓存自增长。",
+      "scripts": ["resolve.py", "get_sfx.py", "library.py", "semantic_engine.py", "procedural_bank.py", "sfx.py", "i18n_intents.py", "feedback.py", "retrieval_confidence.py", "ambiguity.py", "batch_resolve.py", "parallel_batch.py", "audio_search.py", "search_index.py", "build_index.py"],
+      "highlights": [
+        "标签/关键词/语义三路匹配，命中即返回，避免重复生成",
+        "260 条程序化音效目录（纯代码资产，离线确定性）",
+        "语义检索自动降级：onnx → sentence-transformers → 零依赖哈希",
+        "中英日韩法德西多语言意图归一",
+        "相关性反馈重排，重复意图越用越准"
+      ]
+    },
+    {
+      "id": "seds-synthesis",
+      "name": "SEDS 精确合成",
+      "summary": "从设计文档按音高、时长、LUFS、真峰值精确渲染，支持增量与实测校验。",
+      "scripts": ["validate_seds.py", "synth_seds.py", "synth_multitimer.py", "synth_expansion.py", "synth_specs.py", "chain.py", "synthesizability.py", "describe_sfx.py"],
+      "highlights": [
+        "预检门禁：重复 id、非法枚举、音高解析、包络与时长冲突",
+        "按引擎分发：木质/玻璃泛音、glide、bell、struck",
+        "24-bit master / delivery / android_raw 三档输出",
+        "--incremental 指纹缓存只重渲染变更条目",
+        "--verify 用 ffmpeg 实测 LUFS，短音自动降级 K 加权 RMS"
+      ]
+    },
+    {
+      "id": "post-processing",
+      "name": "后期与格式",
+      "summary": "响度归一化、格式转换、广播元数据与水印，形成可交付母带。",
+      "scripts": ["audio_post.py", "alter_audio.py", "bwf_meta.py", "platform_targets.py", "audio_watermark.py", "robust_watermark.py", "watermark_fec.py", "audio_repair.py", "eq_designer.py", "dynamic_range.py", "phase_align.py", "gain_staging.py"],
+      "highlights": [
+        "EBU R128 两遍归一化，LUFS/真峰值双目标",
+        "wav/ogg/mp3/flac 多格式导出与 provenance 标签",
+        "BWF bext + sfxp 元数据块，非破坏写入与严格审计",
+        "脆弱水印 + 24-bit 扩谱水印（抗 MP3/OGG 重编码）+ FEC",
+        "平台预设：EBU / YouTube / Spotify / 播客 / 游戏 / Web"
+      ]
+    },
+    {
+      "id": "delivery-packs",
+      "name": "交付包生产",
+      "summary": "把单个音效扩展成变体包、循环、分层场景与引擎就绪的交付树。",
+      "scripts": ["batch_resolve.py", "variation.py", "variation_audit.py", "variation_constraints.py", "loopify.py", "ambience_long.py", "dedupe.py", "auto_tag.py", "export_profiles.py", "soundscape.py", "compose.py", "layer_stack.py", "layer_alignment.py", "sfx_bom.py", "package_sign.py", "pack_delta.py", "release_gate.py", "project_build.py"],
+      "highlights": [
+        "确定性变体包（pitch/tempo/EQ/gain），带感知距离边界",
+        "无缝环境声循环与分钟级 ambience bed",
+        "感知重复检测、自动打标并注册进库",
+        "Unity/Unreal/FMOD/Wwise/Web/移动 引擎导出树",
+        "sha256 签名清单、包差量、发布门禁"
+      ]
+    },
+    {
+      "id": "measurement-qa",
+      "name": "测量与质检",
+      "summary": "可量化的听感指标、盲测、评分卡与可执行验收契约。",
+      "scripts": ["inspect_audio.py", "benchmark.py", "benchmark_corpus.py", "benchmark_strata.py", "pack_qa.py", "qa_report.py", "blind_test.py", "ab_metrics.py", "ab_confidence.py", "contract_test.py", "artifact_detector.py", "artifact_calibration.py", "scorecard.py", "score_explain.py", "audio_stats.py", "quality_badge.py"],
+      "highlights": [
+        "LUFS / 真峰 / FFT 频段 / 包络 / 0-10 质量评分",
+        "EN/CN 金标准 + 乱码拒绝集的检索基准，分层 MRR 找最弱切片",
+        "离线随机 A/B 盲测 + bootstrap 置信区间与符号检验",
+        "伪影扫描：削波/DC/高频截断/频谱空洞/相位抵消",
+        "五维评分卡 + SVG 雷达 + README 质量徽章"
+      ]
+    },
+    {
+      "id": "spatial-scene",
+      "name": "空间与场景",
+      "summary": "双耳定位、房间声学、运动路径与画面事件对齐。",
+      "scripts": ["spatialize.py", "spatial_verify.py", "spatial_ci.py", "hrtf.py", "reverb_room.py", "reverb_calibration.py", "ir_import.py", "room_from_reference.py", "ambisonic.py", "motion_path.py", "occlusion.py", "reverb_zone.py", "pan_law.py", "onset_detect.py", "video_align.py"],
+      "highlights": [
+        "ITD/ILD/耳廓/距离/空气衰减双耳渲染，GCC-PHAT 实测验证",
+        "实测 HRIR/HRIR 数据集加载与角度插值，无数据退化为解析模型",
+        "鞋盒房间 RIR 与 Schroeder T20/T30 闭环 RT60 校准",
+        "Doppler 飞越/环绕/线性/关键帧运动路径",
+        "FOA/5.1/7.1 声床、遮挡过渡、恒定功率 pan law"
+      ]
+    },
+    {
+      "id": "game-engineering",
+      "name": "游戏与工程",
+      "summary": "面向游戏运行时的事件状态、并发预算与 DAW/音乐时间线导出。",
+      "scripts": ["game_events.py", "voice_scheduler.py", "trigger_rate_limit.py", "collision_analysis.py", "spectrum_allocator.py", "headroom_planner.py", "bark_mask_budget.py", "reaper_export.py", "daw_export.py", "timeline_editor.py", "midi_export.py", "beat_grid.py", "cue_sheet.py", "caption_timing.py", "script_to_foley.py", "foley_materials.py", "project_workspace.py", "filename_normalize.py"],
+      "highlights": [
+        "游戏音频状态图验证 → FMOD/Wwise 事件表",
+        "运行时 voice 抢占模拟与触发频率/冷却限制",
+        "同触发削波、Bark 掩蔽、优先级预算风险分析",
+        "Reaper RPP / FCP7 XML / OMF-CSV / Type-1 MIDI / cue sheet",
+        "版本化 .sfxproj 工作区：事务写入、快照、diff、撤销"
+      ]
+    },
+    {
+      "id": "advanced-analysis",
+      "name": "进阶分析",
+      "summary": "可听度、无障碍、设备适配与故障注入等差异化分析能力。",
+      "scripts": ["audibility.py", "accessibility.py", "exposure_dose.py", "device_response.py", "sample_accuracy.py", "phase_coherence.py", "sonic_map.py", "cluster_sounds.py", "sfx_family.py", "transmit.py", "granular.py", "bandwidth_extend.py", "reference_match.py", "import_library.py", "auto_organize.py", "library_lint.py", "index_maintenance.py", "diagnose.py", "fault_injection.py", "capsule.py", "semantic_diff.py", "coverage_planner.py", "changelog.py"],
+      "highlights": [
+        "Bark 临界带掩蔽模型：对白/音乐/环境声下是否听得到",
+        "听力损失模拟与信息保留率、NIOSH 式暴露剂量",
+        "手机/笔电/电视/耳机频响与采样率存活度预测",
+        "2D 声景图找拥挤格与空白区，转成自然语言目标描述",
+        "故障注入找验收边界，复现胶囊冻结设计/资产/脚本版本"
+      ]
+    },
+    {
+      "id": "observability",
+      "name": "可观测与维护",
+      "summary": "MCP/HTTP 服务、CLI 入口、自检与离线试听，保证可验证可运维。",
+      "scripts": ["mcp_server.py", "sfx.py", "doctor.py", "smoke_test.py", "project_check.py", "library_browser.py", "html_preview.py", "generate.py", "provider_bridge.py", "voice_to_sfx.py", "desktop_ui.py", "launch_ui.py"],
+      "highlights": [
+        "136 个 MCP 工具，stdio + 回环 HTTP（可选 token）",
+        "129 条中英文 CLI 意图路由，统一前端",
+        "278 项冒烟回归 + 10 项一致性自检",
+        "离线可搜索试听页与自包含 HTML 预览",
+        "独立桌面窗口控制台（本界面），支持播放与产物浏览"
+      ]
+    },
+    {
+      "id": "repo-hygiene",
+      "name": "工程规范",
+      "summary": "对齐主流开源仓库结构：Agent 入口、依赖声明、CI 与贡献规范。",
+      "scripts": ["AGENTS.md", "SKILL.md", "README.md", "pyproject.toml", "requirements.txt", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", ".github/workflows/ci.yml", ".pre-commit-config.yaml"],
+      "highlights": [
+        "MIT 许可，第三方素材按各自许可",
+        "CI 三 job：一致性自检、冒烟回归、全脚本编译",
+        "pre-commit 提交前门禁",
+        "AGENTS.md 给任意 Agent 的工作流与铁律",
+        ".skill 包与用户级副本哈希一致性自检"
+      ]
+    }
+  ]
+}

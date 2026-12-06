@@ -67,6 +67,24 @@ python scripts/mcp_server.py                          # stdio
 python scripts/mcp_server.py --http 127.0.0.1:8765 --token <token>   # loopback HTTP
 ```
 
+## 桌面控制台（独立窗口）
+
+一个独立于 Agent 的 Tk 桌面窗口，用于查看产物与项目信息 —— 不是聊天内嵌面板：
+
+```bash
+python scripts/launch_ui.py          # 自动挑选带 tkinter 的 Python 启动（推荐）
+python scripts/desktop_ui.py         # 直接用当前 Python 启动（需 tkinter）
+```
+
+四个视图：**功能总览**（10 个功能域/亮点/脚本）、**音效库**（18 条真实音效 + 260 条程序化目录，可搜索/看波形/播放）、**生成产物**（`specs_output/` 树形浏览与试听）、**系统信息**（规模统计、依赖探测、自检命令）。播放前会按配置插入贴片广告。
+
+**贴片广告位**在 [`references/ads.json`](references/ads.json) 中配置，数据驱动、无需改代码：
+
+- `banner.enabled: true` — 顶部横幅广告位（默认占位显示，可设 `ad.type` 为 `text`/`image`，`ad.link` 点击跳转）
+- `preroll.enabled: true` — 播放音效前的贴片广告，带 `duration_sec` 时长与 `skippable_after_sec` 跳过按钮（默认关闭）
+- `interstitial` — 预留的全屏插页位
+- 图片支持本地路径、项目相对路径或 http(s) URL；不配置来源时无任何网络请求
+
 ## 项目结构
 
 ```
@@ -77,7 +95,8 @@ pyproject.toml       元数据与依赖声明
 requirements.txt     核心依赖清单
 LICENSE              MIT 许可
 scripts/             全部工具脚本（MCP 服务、CLI 路由、合成/分析/交付链）
-references/          深度文档 + 机器可读 schema
+                     含 desktop_ui.py / launch_ui.py（独立桌面控制台）
+references/          深度文档 + 机器可读 schema + feature-catalog.json / ads.json
 designs/             SEDS 设计文档（唯一真相源）
 library/             音效库索引、程序化目录、声音文件
 specs_output/        已生成的音效包（master / delivery / android_raw）
@@ -99,6 +118,8 @@ pre-commit install                          # 可选：提交前自动跑上述�
 ## 文档
 
 - [`SKILL.md`](SKILL.md) — 完整能力说明、工作流、工具清单
+- [`references/feature-catalog.json`](references/feature-catalog.json) — 10 大功能域机器可读清单（桌面控制台数据源）
+- [`references/ads.json`](references/ads.json) — 桌面控制台贴片广告位配置
 - [`references/setup.md`](references/setup.md) — 库结构、许可门控、安装与 Provider
 - [`references/agent-input-spec.md`](references/agent-input-spec.md) — 给开发 Agent 的设计输入规范
 - [`references/workflow-extensions.md`](references/workflow-extensions.md) — 扩展工作流

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "note": "Ad slots for the standalone desktop console (scripts/desktop_ui.py). Set slot.enabled=true to go live. Content type: text | image | html. image accepts an absolute path, a path relative to the project root, or an http(s) URL. link is opened with the system browser on click. No tracking, no network unless an http(s) image/link is configured.",
+  "banner": {
+    "enabled": true,
+    "slot_id": "top-banner",
+    "height": 76,
+    "ad": {
+      "type": "text",
+      "title": "广告位 / Ad Slot",
+      "subtitle": "在 references/ads.json 中配置 banner.ad 即可上线真实贴片（文字 / 图片 / HTML）",
+      "image": "",
+      "link": "",
+      "bg": "#FFF6E5",
+      "fg": "#8A6D1F"
+    }
+  },
+  "preroll": {
+    "enabled": false,
+    "slot_id": "pre-roll",
+    "duration_sec": 5,
+    "skippable_after_sec": 3,
+    "note": "Plays before the target sound when a clip is played. Set enabled=true and fill ad.",
+    "ad": {
+      "type": "image",
+      "title": "贴片广告 / Pre-roll",
+      "subtitle": "",
+      "image": "",
+      "link": "",
+      "bg": "#1F2329",
+      "fg": "#FFFFFF"
+    }
+  },
+  "interstitial": {
+    "enabled": false,
+    "slot_id": "interstitial",
+    "note": "Reserved for a full-panel interstitial on tab switch; currently a documented placeholder.",
+    "ad": {
+      "type": "text",
+      "title": "",
+      "subtitle": "",
+      "image": "",
+      "link": ""
+    }
+  }
+}
