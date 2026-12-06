@@ -11,7 +11,7 @@
 - 精确合成：SEDS → 多引擎分发 → 24-bit WAV / OGG / Android raw，带响度与真峰值校验。
 - 完整质量链：LUFS/dBTP、T60、BWF metadata、可听度、故障注入、伪影检测、A/B 置信度等。
 - 136 个 MCP 工具 + 129 条中英文意图路由，可由 Agent 直接调用。
-- 自检闭环：`smoke_test.py`（278 项回归）+ `project_check.py`（10 项一致性检查）。
+- 自检闭环：`smoke_test.py`（285 项回归）+ `project_check.py`（10 项一致性检查）。
 
 ## 目录
 
@@ -76,7 +76,26 @@ python scripts/launch_ui.py          # 自动挑选带 tkinter 的 Python 启动
 python scripts/desktop_ui.py         # 直接用当前 Python 启动（需 tkinter）
 ```
 
-四个视图：**功能总览**（10 个功能域/亮点/脚本）、**音效库**（18 条真实音效 + 260 条程序化目录，可搜索/看波形/播放）、**生成产物**（`specs_output/` 树形浏览与试听）、**系统信息**（规模统计、依赖探测、自检命令）。播放前会按配置插入贴片广告。
+四个视图：**功能总览**（10 个功能域/亮点/脚本）、**音效库**（18 条真实音效 + 260 条程序化目录，可搜索/看波形/播放/即时渲染试听）、**生成产物**（`specs_output/` 树形浏览与试听）、**系统信息**（规模统计、依赖探测、自检命令）。播放前会按配置插入贴片广告。
+
+### Agent 自动打开界面
+
+Agent 不需要用户手动启动窗口，直接调用即可。窗口已开着时不会开第二个，而是把已运行的窗口提到前台并切到指定视图：
+
+```bash
+# CLI
+python scripts/sfx.py launch_ui --tab specs --select specs_output/x/sfx_error.wav
+python scripts/launch_ui.py --status     # 是否已在运行
+python scripts/launch_ui.py --close      # 关闭
+```
+
+```jsonc
+// MCP tool: open_console
+{"op": "open", "tab": "library", "select": "impact_thud"}
+{"op": "status"}
+```
+
+`tab` 取 `overview | library | specs | system`；`select` 传音效 id 或音频文件路径，界面会自动定位并选中。跨进程协作用临时目录里的状态/命令文件，不写入仓库。
 
 **贴片广告位**在 [`references/ads.json`](references/ads.json) 中配置，数据驱动、无需改代码：
 
@@ -109,7 +128,7 @@ specs_output/        已生成的音效包（master / delivery / android_raw）
 
 ```bash
 python scripts/project_check.py --no-copy   # 10 项一致性自检，需 numpy
-python scripts/smoke_test.py                # 278 项回归，需 numpy
+python scripts/smoke_test.py                # 285 项回归，需 numpy
 pre-commit install                          # 可选：提交前自动跑上述门禁
 ```
 

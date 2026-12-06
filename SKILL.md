@@ -531,7 +531,7 @@ configured instead of substituting a procedural stand-in.
 
 ## MCP / HTTP API for other agents
 
-Expose one hundred and thirty-six tools (`list_sounds`, `resolve_sound`, `inspect_audio`,
+Expose one hundred and thirty-seven tools (`list_sounds`, `resolve_sound`, `inspect_audio`,
 `check_audio`, `validate_seds`, `synthesize_seds`, `postprocess`,
 `compose_audio`, `batch_resolve`, `license_audit`, `library_stats`,
 `alter_audio`, `semantic_info`, `make_variations`, `make_loop`,
@@ -554,7 +554,7 @@ Expose one hundred and thirty-six tools (`list_sounds`, `resolve_sound`, `inspec
 `retrieval_confidence`, `index_maintenance`, `ambiguity`, `synthesizability`,
 `variation_constraints`, `layer_alignment`, `spatial_ci`, `reverb_calibration`,
 `gate_profiles`, `watermark_fec`, `ab_confidence`, `benchmark_strata`,
-`score_explain`, `artifact_calibration`, `measured_data`) over MCP
+`score_explain`, `artifact_calibration`, `measured_data`, `open_console`) over MCP
 JSON-RPC stdio or a loopback HTTP bridge. No SDK or extra package is required.
 
 ```bash
@@ -757,7 +757,7 @@ Output is a JSON result on stdout: `{source, path, score, license, provider}`.
 - `scripts/score_explain.py` — configurable score weights with per-axis deduction accounting.
 - `scripts/artifact_calibration.py` — honest artifact-detector true/false-positive rates on synthetic controls.
 - `scripts/measured_data.py` — validated HRIR/device/audiogram import; unimported kinds stay ADVISORY, no fabricated measurements.
-- `scripts/mcp_server.py` — MCP stdio + loopback HTTP JSON-RPC server exposing one hundred and thirty-six tools to other agents; no SDK needed.
+- `scripts/mcp_server.py` — MCP stdio + loopback HTTP JSON-RPC server exposing one hundred and thirty-seven tools to other agents; no SDK needed.
 - `scripts/batch_resolve.py` — batch intents into a sound pack (`manifest.csv` + `batch_report.json`); txt/json/jsonl/inline/preset inputs, optional provenance tagging.
 - `scripts/compose.py` — timeline composer: file/bank/library/query cues with offsets, gain, fade and repeat → one deterministic WAV. Spec in `references/composition-spec.md`.
 - `scripts/license_audit.py` — commercial-readiness gate: license classification, placeholder/source checks, file existence and embedded-vs-manifest metadata agreement.
@@ -775,7 +775,7 @@ Output is a JSON result on stdout: `{source, path, score, license, provider}`.
 - `scripts/smoke_test.py` — one-shot offline regression: synthetic acquire → library hit → generate+write-back → commercial gate → rebuild-embeddings degradation → offline provider → get_sfx delivery. Prints PASS/FAIL, exits non-zero on failure.
 - `scripts/project_check.py` — repository consistency audit: runtime, script syntax, unused and missing imports, MCP registry, CLI routes, SKILL.md tool list, regression baseline, section numbering, `.skill` package contents and user-level copy hashes. Run after every tool/doc change or add `--json` for CI.
 - `scripts/desktop_ui.py` — standalone Tk desktop console (a real OS window, not an in-agent widget): feature catalog / sound library / generated packs / system info views, waveform preview and playback. Reads `references/feature-catalog.json` and `references/ads.json`.
-- `scripts/launch_ui.py` — launcher that probes interpreters for tkinter (+numpy) and re-execs `desktop_ui.py`; `--check` prints probe results only.
+- `scripts/launch_ui.py` — launcher that probes interpreters for tkinter (+numpy) and re-execs `desktop_ui.py`; `launch(tab, select)` is the agent entry point (MCP `open_console` / `sfx.py launch_ui`): it focuses an already-running console and switches its view instead of opening a second window; `--check`/`--status`/`--close` for probing and control.
 
 ## Library schema
 
@@ -800,7 +800,7 @@ For matching/licensing details and the copyright matrix, see `references/setup.m
 
 ## 继续优化
 
-逐功能的下一步优化方向见 `references/optimization-roadmap.md`：覆盖全部 136 个工具，按 P0/P1/P2 标注优先级，并给出建议执行顺序。每次改动后运行 `python scripts/project_check.py` 与 `python scripts/smoke_test.py`。
+逐功能的下一步优化方向见 `references/optimization-roadmap.md`：覆盖全部 137 个工具，按 P0/P1/P2 标注优先级，并给出建议执行顺序。每次改动后运行 `python scripts/project_check.py` 与 `python scripts/smoke_test.py`。
 
 ## Cleanup / 彻底清除
 

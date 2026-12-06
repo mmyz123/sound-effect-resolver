@@ -38,7 +38,7 @@ RESOLVE = os.path.join(HERE, "resolve.py")
 DOWNLOAD = os.path.join(HERE, "download_samples.py")
 GETSFX = os.path.join(HERE, "get_sfx.py")
 
-EXPECTED_MCP_TOOLS = 136  # bump once here when adding an MCP tool
+EXPECTED_MCP_TOOLS = 137  # bump once here when adding an MCP tool
 _fails = []
 
 
@@ -2277,6 +2277,54 @@ def main():
               "--token" in mcp_src, "http hardening present")
     except Exception as e:
         check("AR confidence/calibration layer", False, str(e))
+
+    # --- AS: standalone console + agent launcher ---
+    try:
+        import launch_ui as LU
+        import desktop_ui as DUI
+        import mcp_server as MCP9
+
+        check("AS1 console exposes the four views",
+              set(DUI.TABS) == {"overview", "library", "specs", "system"},
+              ",".join(DUI.TABS))
+
+        check("AS2 launcher picks a tkinter-capable interpreter",
+              bool(LU.pick_interpreter()[0]), str(LU.pick_interpreter()[0]))
+
+        check("AS3 open_console is a registered MCP tool",
+              "open_console" in MCP9.TOOLS and
+              MCP9.TOOLS["open_console"]["inputSchema"]["type"] == "object",
+              "open_console")
+
+        # A stale state file must never look like a running console.
+        stale = os.path.join(tmp, "stale_state.json")
+        with open(stale, "w", encoding="utf-8") as f:
+            f.write('{"pid": 999999}')
+        old_state, old_cmd = LU.STATE_PATH, LU.CMD_PATH
+        LU.STATE_PATH, LU.CMD_PATH = stale, os.path.join(tmp, "cmd.json")
+        try:
+            check("AS4 stale pid is not reported as running",
+                  LU.running_state() is None, "stale cleared")
+            seq = LU._send({"tab": "specs", "select": "x.wav"})
+            sent = LU.read_json(LU.CMD_PATH, {})
+            check("AS5 command channel carries tab/select and a sequence",
+                  sent.get("tab") == "specs" and sent.get("select") == "x.wav"
+                  and sent.get("seq") == seq, str(sent))
+        finally:
+            LU.STATE_PATH, LU.CMD_PATH = old_state, old_cmd
+
+        import sfx as SFX5
+        r5 = dict((n, k) for n, k in SFX5.ROUTES)
+        check("AS6 CLI router reaches the console launcher",
+              "launch_ui" in r5 and
+              SFX5.route("打开界面看看")["tool"] == "launch_ui",
+              SFX5.route("open console")["tool"])
+
+        check("AS7 ad slots stay data-driven and off by default",
+              DUI.load_json(DUI.ADS_PATH, {}).get("preroll", {}).get("enabled")
+              is False, "preroll OFF")
+    except Exception as e:
+        check("AS standalone console", False, str(e))
 
     # --- AQ: repository consistency (docs / registry / package / copies) ---
     try:

@@ -16,6 +16,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 HIDDEN = {"sfx.py", "mcp_server.py", "smoke_test.py", "__init__.py"}
 ROUTES = [
+    ("launch_ui", ("打开界面", "可视化", "控制台", "桌面窗口", "界面", "open ui",
+                   "open console", "launch ui", "show ui", "visualize")),
     ("soundscape", ("声景", "场景", "雨夜", "小巷", "soundscape", "ambience scene", "build scene")),
     ("nl_to_seds", ("设计", "规格", "seds", "design doc", "spec", "音高", "音符")),
     ("synth_seds", ("合成设计", "按设计", "render seds", "synth design")),
