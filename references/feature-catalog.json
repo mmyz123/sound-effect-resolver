@@ -5,7 +5,7 @@
   "stats": {
     "mcp_tools": 137,
     "cli_routes": 130,
-    "regression_checks": 285,
+    "regression_checks": 287,
     "consistency_checks": 10,
     "procedural_designs": 260,
     "library_clips": 18
@@ -263,7 +263,7 @@
         "generate.py",
         "provider_bridge.py",
         "voice_to_sfx.py",
-        "desktop_ui.py",
+        "launch_ui.py",
         "launch_ui.py"
       ],
       "highlights": [
@@ -271,7 +271,7 @@
         "130 条中英文 CLI 意图路由，统一前端",
         "278 项冒烟回归 + 10 项一致性自检",
         "离线可搜索试听页与自包含 HTML 预览",
-        "独立桌面窗口控制台，Agent 可 open_console 直接拉起并定位视图"
+        "独立 WPF 桌面控制台（软件渲染），Agent 可 open_console 直接拉起并定位视图"
       ]
     },
     {

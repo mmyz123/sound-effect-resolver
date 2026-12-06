@@ -46,6 +46,10 @@ def number_to_words(n):
     return head + " and " + number_to_words(tail)
 
 
+# .NET build output under app/ is never part of the skill payload.
+DOTNET_BUILD_DIRS = {"bin", "obj"}
+
+
 def _ignored(rel):
     parts = rel.parts
     if "__pycache__" in parts or rel.name.endswith(".pyc"):
@@ -53,6 +57,8 @@ def _ignored(rel):
     if rel.name == PACKAGE.name:
         return True
     if any(p.startswith(".") and p != ".gitkeep" for p in parts):
+        return True
+    if parts and parts[0] == "app" and any(p in DOTNET_BUILD_DIRS for p in parts[1:]):
         return True
     return False
 
