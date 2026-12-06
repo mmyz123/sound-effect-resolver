@@ -1,22 +1,36 @@
-# Python
+# ---- Python ----
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
 venv/
+env/
+.mypy_cache/
+.pytest_cache/
 
-# Build / release artifacts
+# ---- Build / release artifacts ----
 *.skill
 *.zip
+dist/
+build/
 
-# Local scratch outputs
+# ---- Local scratch outputs ----
 /_*.json
 /_*.md
 /_*.svg
 .synth_cache.json
 library/bank_cache/
 
-# Editor / OS
+# ---- Editor / OS ----
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
+*.swp
 *.log
+
+# ---- Secrets / local config ----
+.env
+*.token
+*.key
+*.pem

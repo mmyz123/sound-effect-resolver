@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  consistency:
+    name: Repository consistency (10 checks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      # --no-copy: CI has no user-level skill copy installed.
+      # numpy is needed because the checker imports mcp_server to read TOOLS.
+      - name: Install core dependency
+        run: python -m pip install numpy
+      - name: Project self-check
+        run: python scripts/project_check.py --no-copy
+
+  smoke:
+    name: Regression suite (278 checks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install core dependency
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy
+      - name: Run smoke tests
+        run: python scripts/smoke_test.py
+
+  syntax:
+    name: Compile all scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Byte-compile
+        run: python -m compileall -q scripts

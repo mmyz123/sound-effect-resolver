@@ -1,0 +1,14 @@
+# sound-effect-resolver 依赖（Python 3.10+）
+# 安装：pip install -r requirements.txt
+# 核心只依赖 numpy + requests；ffmpeg 可选（响度校验/转码），不通过 pip 安装。
+
+numpy>=1.24          # 合成、DSP、音频分析
+requests>=2.28       # 库匹配与商业 API provider
+
+# ---- 可选：语义检索（默认用零依赖 256 维 hash embedding，不需要这些）----
+# pip install ".[semantic]"    # sentence-transformers（中文库建议多语言模型）
+
+# ---- 可选：本地开源生成模型（主链路不依赖）----
+# pip install ".[local-gen]"   # audiocraft + torch + torchaudio
+
+# 详细 provider / 桥接说明见 references/setup.md。

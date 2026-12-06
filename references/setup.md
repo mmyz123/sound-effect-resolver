@@ -64,10 +64,11 @@ Behavior:
 ## 3. Installation
 
 ```bash
-pip install -r scripts/requirements.txt   # core: requests (library + commercial APIs)
+pip install -r requirements.txt   # core: numpy + requests (no heavy deps)
 
-# For open-source local generation (default for non-commercial):
-pip install audiocraft torch torchaudio   # plus ffmpeg / libsndfile
+# Optional extras — only when you actually need them:
+pip install ".[semantic]"    # sentence-transformers for the semantic channel
+pip install ".[local-gen]"   # audiocraft + torch + torchaudio for open-source generation
 ```
 
 ## 4. Provider selection
