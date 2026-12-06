@@ -147,13 +147,11 @@ public partial class MainWindow : Window
         Topmost = true;
         Topmost = false;
 
+        // Set the pending selection BEFORE navigating: Navigate() builds the
+        // page and applies it, so assigning afterwards would be too late.
+        _pendingSelect = string.IsNullOrWhiteSpace(select) ? null : select;
         Navigate(target);
-
-        if (!string.IsNullOrWhiteSpace(select))
-        {
-            _pendingSelect = select;
-            (PageHost.Content as ISelectable)?.Select(select!);
-        }
+        _pendingSelect = null;
     }
 
     private void OnRefreshClick(object sender, RoutedEventArgs e)
