@@ -23,7 +23,7 @@
 
 ```bash
 python scripts/project_check.py --no-copy   # 仓库一致性：语法/注册表/CLI 路由/文档/回归基线（需 numpy）
-python scripts/smoke_test.py                # 278 项回归，需 numpy
+python scripts/smoke_test.py                # 285 项回归，需 numpy
 ```
 
 两个自检脚本都只需要 numpy（一致性检查会 import `mcp_server` 读注册表）；ffmpeg 可选，仅用于真实 BS.1770 响度校验和格式转换，缺了会自动降级。依赖见 `requirements.txt`。
@@ -56,6 +56,9 @@ python scripts/smoke_test.py                # 278 项回归，需 numpy
 2. 库命中后看 `license` 与场景是否真的对得上，别只看分数。
 3. 交付前用 `inspect_audio.py` / `qa_report.py` 看响度、真峰值、时长；多段合成用 `compose.py`。
 4. 需要空间化、混响、无障碍检查、伪影检测时用对应工具，见 `references/workflow-extensions.md`。
+5. 用户要看/要听结果时，直接打开桌面控制台，别只贴路径：
+   `open_console`（MCP）或 `python scripts/sfx.py launch_ui --tab specs --select <file>`。
+   窗口已在运行会复用并切视图，不会开第二个。`tab` 取 `overview|library|specs|system`。
 
 ## 5. 输出
 

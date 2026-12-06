@@ -1858,6 +1858,20 @@ def tool_measured_data(p):
     return MD.status(p.get("base"))
 
 
+def tool_open_console(p):
+    """Open (or focus) the standalone desktop console window."""
+    import launch_ui as LU
+    op = (p.get("op") or "open").lower()
+    if op == "status":
+        state = LU.running_state()
+        return {"ok": True, "running": bool(state),
+                "pid": (state or {}).get("pid")}
+    if op == "close":
+        return LU.close()
+    return LU.launch(tab=p.get("tab"), select=p.get("select"),
+                     wait=bool(p.get("wait", True)))
+
+
 TOOLS = {
     "list_sounds": {
         "description": "Search curated CC0 clips plus the 260-entry procedural design bank.",
@@ -3051,6 +3065,19 @@ TOOLS = {
             "kind": {"enum": ["hrir", "device", "audiogram"]},
             "src": {"type": "string"}, "base": {"type": "string"}}},
         "handler": tool_measured_data,
+    },
+    "open_console": {
+        "description": "Open or focus the standalone desktop console window (the human-facing UI). "
+                       "Reuses the running window and switches to the requested tab/selection.",
+        "inputSchema": {"type": "object", "properties": {
+            "op": {"type": "string", "enum": ["open", "status", "close"],
+                   "description": "open (default), status, or close"},
+            "tab": {"type": "string", "enum": ["overview", "library", "specs", "system"]},
+            "select": {"type": "string",
+                       "description": "sound id or audio file path to preselect"},
+            "wait": {"type": "boolean",
+                     "description": "wait until the window signals ready (default true)"}}},
+        "handler": tool_open_console,
     },
 }
 
