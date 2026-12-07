@@ -10,8 +10,9 @@
 - 无重依赖：核心能力只依赖 Python 标准库 + numpy；`ffmpeg` 可选，用于真实 BS.1770 校验和格式转换。
 - 精确合成：SEDS → 多引擎分发 → 24-bit WAV / OGG / Android raw，带响度与真峰值校验。
 - 完整质量链：LUFS/dBTP、T60、BWF metadata、可听度、故障注入、伪影检测、A/B 置信度等。
-- 136 个 MCP 工具 + 129 条中英文意图路由，可由 Agent 直接调用。
-- 自检闭环：`smoke_test.py`（287 项回归）+ `project_check.py`（10 项一致性检查）。
+- 138 个 MCP 工具 + 131 条中英文意图路由，可由 Agent 直接调用。
+- 全格式转换：`convert_format.py` 覆盖 32 种常见音频格式，运行时探测本机 ffmpeg 真实支持的编码器，不虚报能力。
+- 自检闭环：`smoke_test.py`（298 项回归）+ `project_check.py`（10 项一致性检查）。
 
 ## 目录
 
@@ -128,7 +129,7 @@ specs_output/        已生成的音效包（master / delivery / android_raw）
 
 ```bash
 python scripts/project_check.py --no-copy   # 10 项一致性自检，需 numpy
-python scripts/smoke_test.py                # 287 项回归，需 numpy
+python scripts/smoke_test.py                # 298 项回归，需 numpy
 pre-commit install                          # 可选：提交前自动跑上述门禁
 ```
 

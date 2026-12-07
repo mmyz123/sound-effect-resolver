@@ -23,7 +23,7 @@
 
 ```bash
 python scripts/project_check.py --no-copy   # 仓库一致性：语法/注册表/CLI 路由/文档/回归基线（需 numpy）
-python scripts/smoke_test.py                # 287 项回归，需 numpy
+python scripts/smoke_test.py                # 298 项回归，需 numpy
 ```
 
 两个自检脚本都只需要 numpy（一致性检查会 import `mcp_server` 读注册表）；ffmpeg 可选，仅用于真实 BS.1770 响度校验和格式转换，缺了会自动降级。依赖见 `requirements.txt`。

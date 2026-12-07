@@ -531,8 +531,8 @@ configured instead of substituting a procedural stand-in.
 
 ## MCP / HTTP API for other agents
 
-Expose one hundred and thirty-seven tools (`list_sounds`, `resolve_sound`, `inspect_audio`,
-`check_audio`, `validate_seds`, `synthesize_seds`, `postprocess`,
+Expose one hundred and thirty-eight tools (`list_sounds`, `resolve_sound`, `inspect_audio`,
+`check_audio`, `validate_seds`, `synthesize_seds`, `postprocess`, `convert_format`,
 `compose_audio`, `batch_resolve`, `license_audit`, `library_stats`,
 `alter_audio`, `semantic_info`, `make_variations`, `make_loop`,
 `fingerprint_compare`, `auto_tag`, `feedback`, `export_profiles`,
@@ -757,7 +757,7 @@ Output is a JSON result on stdout: `{source, path, score, license, provider}`.
 - `scripts/score_explain.py` — configurable score weights with per-axis deduction accounting.
 - `scripts/artifact_calibration.py` — honest artifact-detector true/false-positive rates on synthetic controls.
 - `scripts/measured_data.py` — validated HRIR/device/audiogram import; unimported kinds stay ADVISORY, no fabricated measurements.
-- `scripts/mcp_server.py` — MCP stdio + loopback HTTP JSON-RPC server exposing one hundred and thirty-seven tools to other agents; no SDK needed.
+- `scripts/mcp_server.py` — MCP stdio + loopback HTTP JSON-RPC server exposing one hundred and thirty-eight tools to other agents; no SDK needed.
 - `scripts/batch_resolve.py` — batch intents into a sound pack (`manifest.csv` + `batch_report.json`); txt/json/jsonl/inline/preset inputs, optional provenance tagging.
 - `scripts/compose.py` — timeline composer: file/bank/library/query cues with offsets, gain, fade and repeat → one deterministic WAV. Spec in `references/composition-spec.md`.
 - `scripts/license_audit.py` — commercial-readiness gate: license classification, placeholder/source checks, file existence and embedded-vs-manifest metadata agreement.
@@ -770,6 +770,7 @@ Output is a JSON result on stdout: `{source, path, score, license, provider}`.
 - `scripts/synth_expansion.py` — parameter-exact synth for `kind`-driven entries (glide/airflow/bell/struck) with strict true-peak, DC-block, and 5ms tail-silence guarantees. `--seds X.json --out DIR`.
 - `scripts/synth_specs.py` — reproduces the fixed 24-sound `SOUND_SPECS` set (mono 48k). `--out DIR`.
 - `scripts/audio_post.py` — EBU R128 two-pass `normalize`, multi-format `convert` (wav/ogg/mp3/flac) and provenance `tag` (single file or batch dir) via ffmpeg.
+- `scripts/convert_format.py` — full-format conversion front door: 32 registered extensions (WAV 16/24/32/float, FLAC, ALAC, WavPack, TTA, AIFF, AU, CAF, MP3, OGG/OGA, Opus, AAC/M4A/M4B/MP4, WMA/ASF, MP2, AC3, DTS, AMR-NB, Speex, WebM, MKA, 3GP, MPEG-TS). `list` probes this ffmpeg build and honestly reports which codecs/muxers are missing; `probe` inspects a source; `convert` handles single files or whole directories with --bitrate/--quality/--sample-rate/--channels, --dry-run and a CSV manifest. Hard codec constraints (e.g. AMR-NB 8 kHz mono) are applied automatically.
 - `scripts/build_index.py` — embed the library with sentence-transformers for `--semantic` mode. Incremental by default; `--rebuild-embeddings` clears all stale vectors (use after a model switch).
 - `scripts/download_samples.py` — fill `library/sounds/` with audio: scene-appropriate procedural placeholders (offline default; timbre auto-selected per entry — click / noise-burst / bell / ambient / animal-sweep / buzzer), `--manifest` real CC0 URLs, `--ingest <dir>` a local SFX pack, `--force` re-synth, or `--check` verification.
 - `scripts/smoke_test.py` — one-shot offline regression: synthetic acquire → library hit → generate+write-back → commercial gate → rebuild-embeddings degradation → offline provider → get_sfx delivery. Prints PASS/FAIL, exits non-zero on failure.
@@ -800,7 +801,7 @@ For matching/licensing details and the copyright matrix, see `references/setup.m
 
 ## 继续优化
 
-逐功能的下一步优化方向见 `references/optimization-roadmap.md`：覆盖全部 137 个工具，按 P0/P1/P2 标注优先级，并给出建议执行顺序。每次改动后运行 `python scripts/project_check.py` 与 `python scripts/smoke_test.py`。
+逐功能的下一步优化方向见 `references/optimization-roadmap.md`：覆盖全部 138 个工具，按 P0/P1/P2 标注优先级，并给出建议执行顺序。每次改动后运行 `python scripts/project_check.py` 与 `python scripts/smoke_test.py`。
 
 ## Cleanup / 彻底清除
 

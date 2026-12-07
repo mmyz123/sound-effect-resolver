@@ -2,6 +2,12 @@
 
 本文件记录仓库层面的重要变化。单个工具的算法细节留在 `SKILL.md` / `references/workflow-extensions.md`，不在这里重复。
 
+## Unreleased — 全格式转换
+
+- 新增 `scripts/convert_format.py`：一次覆盖 WAV(16/24/32/float)、FLAC、ALAC、WavPack、TTA、AIFF、AU、CAF、MP3、OGG/OGA、Opus、AAC/M4A/M4B/MP4、WMA/ASF、MP2、AC3、DTS、AMR-NB、Speex、WebM、MKA、3GP、MPEG-TS 共 32 种常见音频格式。
+- `list` 实测本机 ffmpeg 的编码器与封装器并如实标注可用/缺失；`probe` 读取源文件编解码参数；`convert` 支持单文件与整目录、码率/质量/采样率/声道控制、dry-run 与 CSV manifest；AMR-NB 等硬约束自动应用。
+- 接入 MCP（`convert_format`，工具数 137→138）与 CLI 意图路由（130→131）；回归基线 287→298。
+
 ## Unreleased — 仓库结构整理
 
 - 按主流开源仓库规范补齐 `AGENTS.md` / `pyproject.toml` / 顶层 `requirements.txt` / `CHANGELOG.md` / `CONTRIBUTING.md` / `SECURITY.md`。

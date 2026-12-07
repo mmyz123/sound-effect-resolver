@@ -33,6 +33,7 @@ import library as L  # noqa: E402
 import procedural_bank as PB  # noqa: E402
 import inspect_audio as IA  # noqa: E402
 import audio_post as AP  # noqa: E402
+import convert_format as CF  # noqa: E402
 
 PROTOCOL_VERSION = "2024-11-05"
 
@@ -234,6 +235,48 @@ def tool_postprocess(p):
         raise ValueError("operation must be normalize, convert or tag")
     args[1:1] = ["--ffmpeg", p.get("ffmpeg", "ffmpeg")]
     rc, output = _run_cli(AP.main, args)
+    return {"rc": rc, "report": json.loads(output)}
+
+
+def tool_convert_format(p):
+    """List formats, probe a source, or convert between all common audio formats."""
+    op = p.get("operation") or "convert"
+    if op == "list":
+        # MCP always returns structured data; the CLI's plain-text table is for
+        # humans and cannot be embedded in a JSON-RPC content part.
+        args = ["list", "--json"]
+        if p.get("format"):
+            args += ["--format", str(p["format"])]
+    elif op == "probe":
+        src = p.get("src") or p.get("file")
+        if not src:
+            raise ValueError("src is required for probe")
+        args = ["probe", src]
+    elif op == "convert":
+        src = p.get("src") or p.get("file")
+        if not src:
+            raise ValueError("src is required for convert")
+        to = p.get("to")
+        if not to:
+            raise ValueError("to is required for convert")
+        args = ["convert", src, "--to", str(to)]
+        for key, flag in (("out", "--out"), ("bitrate", "--bitrate"),
+                          ("manifest", "--manifest")):
+            if p.get(key) is not None:
+                args += [flag, str(p[key])]
+        for key, flag in (("quality", "--quality"),
+                          ("sample_rate", "--sample-rate"),
+                          ("channels", "--channels")):
+            if p.get(key) is not None:
+                args += [flag, str(p[key])]
+        for key in ("overwrite", "dry_run"):
+            if p.get(key):
+                args.append("--" + key.replace("_", "-"))
+    else:
+        raise ValueError("operation must be list, probe or convert")
+    # --ffmpeg is a GLOBAL option and must precede the subcommand.
+    args[0:0] = ["--ffmpeg", p.get("ffmpeg", "ffmpeg")]
+    rc, output = _run_cli(CF.main, args)
     return {"rc": rc, "report": json.loads(output)}
 
 
@@ -1937,6 +1980,19 @@ TOOLS = {
             "artist": {"type": "string"}, "comment": {"type": "string"},
             "ffmpeg": {"type": "string"}}},
         "handler": tool_postprocess,
+    },
+    "convert_format": {
+        "description": "Convert SFX between all common audio formats; lists locally available codecs and probes sources.",
+        "inputSchema": {"type": "object", "properties": {
+            "operation": {"type": "string", "enum": ["convert", "list", "probe"]},
+            "src": {"type": "string"}, "file": {"type": "string"},
+            "to": {"type": "string"}, "out": {"type": "string"},
+            "format": {"type": "string"}, "json": {"type": "boolean"},
+            "bitrate": {"type": "string"}, "quality": {"type": "integer"},
+            "sample_rate": {"type": "integer"}, "channels": {"type": "integer"},
+            "overwrite": {"type": "boolean"}, "dry_run": {"type": "boolean"},
+            "manifest": {"type": "string"}, "ffmpeg": {"type": "string"}}},
+        "handler": tool_convert_format,
     },
     "compose_audio": {
         "description": "Place several sounds on one timeline (offsets, gain, fade, repeat) and render one WAV.",

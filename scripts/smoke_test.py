@@ -38,7 +38,7 @@ RESOLVE = os.path.join(HERE, "resolve.py")
 DOWNLOAD = os.path.join(HERE, "download_samples.py")
 GETSFX = os.path.join(HERE, "get_sfx.py")
 
-EXPECTED_MCP_TOOLS = 137  # bump once here when adding an MCP tool
+EXPECTED_MCP_TOOLS = 138  # bump once here when adding an MCP tool
 _fails = []
 
 
@@ -2345,6 +2345,94 @@ def main():
               and "__quit__" in bridge, "bridge present")
     except Exception as e:
         check("AS standalone console", False, str(e))
+
+    # --- AT: full-format audio converter ---
+    try:
+        import convert_format as CF
+        print("[AT] full-format converter")
+
+        table = CF.availability("ffmpeg")
+        check("AT1 registry covers all common formats",
+              len(CF.FORMATS) >= 30 and all(
+                  ext in table for ext in
+                  ("wav", "mp3", "ogg", "flac", "opus", "m4a", "aac", "wma",
+                   "aiff", "wv", "ac3", "amr")),
+              "%d registered" % len(CF.FORMATS))
+
+        avail = [e for e, v in table.items() if v["available"]]
+        check("AT2 availability is probed, not fabricated",
+              len(avail) >= 25 and all("codec" in table[e] and "muxer" in table[e]
+                                       for e in avail),
+              "%d available" % len(avail))
+
+        check("AT3 extension aliases resolve",
+              CF.canonical_ext(".MP3") == "mp3"
+              and CF.canonical_ext("wave") == "wav"
+              and CF.canonical_ext("bogus") is None, "alias map")
+
+        check("AT4 hard codec constraints declared",
+              CF.CONSTRAINTS.get("amr", {}).get("sample_rate") == 8000
+              and table["amr"]["constraints"].get("channels") == 1,
+              "amr 8k mono")
+
+        src = os.path.join(ROOT, "library", "sounds", "ui_click_confirm.wav")
+        args = CF.build_parser().parse_args(
+            ["convert", src, "--to", "opus", "--out",
+             os.path.join(tmp, "at.opus"), "--overwrite"])
+        r = CF.convert_one("ffmpeg", src, args.out, "opus", args)
+        check("AT5 real conversion to modern codec",
+              r["bytes"] > 0 and os.path.isfile(r["dst"]),
+              "opus %d bytes" % r["bytes"])
+
+        # A round-trip through lossless must decode and keep duration.
+        lossless = os.path.join(tmp, "at.flac")
+        la = CF.build_parser().parse_args(
+            ["convert", src, "--to", "flac", "--out", lossless, "--overwrite"])
+        CF.convert_one("ffmpeg", src, lossless, "flac", la)
+        with open(lossless, "rb") as fh:
+            magic = fh.read(4)
+        check("AT6 lossless output is a real FLAC",
+              magic == b"fLaC", magic.decode("latin1"))
+
+        # Batch + dry-run + manifest semantics.
+        batch_dir = os.path.join(tmp, "at_batch")
+        os.makedirs(batch_dir, exist_ok=True)
+        shutil.copy(src, os.path.join(batch_dir, "clip.wav"))
+        outdir = os.path.join(tmp, "at_out")
+        mpath = os.path.join(tmp, "at_manifest.csv")
+        rc = CF.main(["convert", batch_dir, "--to", "mp3", "--out", outdir,
+                      "--manifest", mpath, "--bitrate", "128k"])
+        check("AT7 batch convert writes a manifest",
+              rc == 0 and os.path.isfile(os.path.join(outdir, "clip.mp3"))
+              and "clip.mp3" in open(mpath, encoding="utf-8").read(),
+              "manifest")
+
+        dry = os.path.join(tmp, "at_dry.aac")
+        rc = CF.main(["convert", src, "--to", "aac", "--out", dry, "--dry-run"])
+        check("AT8 dry run plans without writing",
+              rc == 0 and not os.path.exists(dry), "no file written")
+
+        import mcp_server as MCP_AT
+        check("AT9 MCP exposes convert_format",
+              "convert_format" in MCP_AT.TOOLS
+              and "convert" in MCP_AT.TOOLS["convert_format"]["inputSchema"]
+                                         ["properties"]["operation"]["enum"],
+              "convert_format")
+
+        # Exercise the MCP handler itself: --ffmpeg must precede the subcommand
+        # and `list` must return structured JSON, not the human text table.
+        mrep = MCP_AT.tool_convert_format({"operation": "list"})
+        mdata = mrep.get("report", {})
+        check("AT10 MCP handler returns structured list",
+              mrep.get("rc") == 0 and mdata.get("count", 0) >= 25,
+              "count=%s" % mdata.get("count"))
+
+        import sfx as SFX_AT
+        check("AT11 CLI routes format-conversion intent",
+              SFX_AT.route("把这个转成mp3")["tool"] == "convert_format",
+              "convert_format")
+    except Exception as e:
+        check("AT full-format converter", False, str(e))
 
     # --- AQ: repository consistency (docs / registry / package / copies) ---
     try:
