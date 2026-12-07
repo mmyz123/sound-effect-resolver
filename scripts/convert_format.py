@@ -327,6 +327,9 @@ def cmd_convert(args):
             dst = os.path.join(out_dir, stem + "." + ext)
         elif args.out:
             dst = args.out
+            parent = os.path.dirname(os.path.abspath(dst))
+            if parent:
+                os.makedirs(parent, exist_ok=True)
         else:
             dst = os.path.splitext(src)[0] + "." + ext
         if os.path.abspath(dst) == os.path.abspath(src):
@@ -350,6 +353,9 @@ def cmd_convert(args):
               "files": results}
     if args.manifest:
         path = args.manifest
+        manifest_parent = os.path.dirname(os.path.abspath(path))
+        if manifest_parent:
+            os.makedirs(manifest_parent, exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="") as fh:
             fh.write("src,dst,format,bytes\n")
             for r in results:

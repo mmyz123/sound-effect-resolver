@@ -29,7 +29,7 @@ public partial class MainWindow : Window
     {
         ("overview", "功能总览", "10 个功能域 · 库优先 / 生成兜底 / 全程可测量"),
         ("library", "音效库", "真实音效资产与程序化设计目录，可搜索、试听"),
-        ("specs", "生成产物", "specs_output/ 下的合成与交付产物"),
+        ("specs", "生成产物", "specs_output/ 下的合成与交付产物，可就地转换格式"),
         ("system", "系统信息", "规模、依赖、自检命令与项目位置"),
     };
 

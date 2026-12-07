@@ -399,10 +399,50 @@ public sealed class LibraryPage : UserControl, IRefreshable, ISelectable
     }
 }
 
-/// <summary>Runs a project script with whichever Python has the project deps.</summary>
+/// <summary>Runs a project script with whichever Python has the project deps.
+/// One interpreter is resolved and warmed up once, then reused; runs are
+/// serialised because the console can ask for several at the same moment.</summary>
 public static class PythonRunner
 {
+    private static readonly System.Threading.SemaphoreSlim Gate = new(1, 1);
+    private static (string Exe, string Prefix)? _resolved;
+
     public static async Task<(bool Ok, string Output)> RunAsync(string script, string args)
+    {
+        await Gate.WaitAsync();
+        try
+        {
+            if (_resolved is null) _resolved = Resolve();
+            var interpreter = _resolved.Value;
+            var (ok, output) = await Once(interpreter.Exe, interpreter.Prefix,
+                script, args);
+            if (ok) return (true, output);
+
+            // CreateProcess can fail outright right after the console starts or
+            // after it has been idle; a few spaced retries clear it. A genuine
+            // script error carries stderr text and is reported immediately.
+            if (output.Length == 0 || output.Contains("进程未能执行"))
+            {
+                for (int attempt = 0; attempt < 3; attempt++)
+                {
+                    await Task.Delay(400);
+                    (ok, output) = await Once(interpreter.Exe,
+                        interpreter.Prefix, script, args);
+                    if (ok) return (true, output);
+                }
+            }
+            return (ok, output);
+        }
+        finally
+        {
+            Gate.Release();
+        }
+    }
+
+    /// <summary>Pick the first interpreter that can actually execute code.
+    /// Each candidate is probed twice: the very first CreateProcess after a
+    /// cold start can fail with no output at all, and a single retry clears it.</summary>
+    private static (string Exe, string Prefix) Resolve()
     {
         var candidates = new List<(string Exe, string Prefix)>();
         var env = Environment.GetEnvironmentVariable("SFX_PYTHON");
@@ -410,44 +450,75 @@ public static class PythonRunner
         candidates.Add(("python", ""));
         candidates.Add(("py", "-3"));
 
-        string last = "未找到可用的 Python 解释器";
-        foreach (var (exe, prefix) in candidates)
+        foreach (var candidate in candidates)
         {
-            try
+            for (int attempt = 0; attempt < 2; attempt++)
             {
-                var psi = new System.Diagnostics.ProcessStartInfo(exe)
+                try
                 {
-                    RedirectStandardOutput = true,
-                    RedirectStandardError = true,
-                    UseShellExecute = false,
-                    CreateNoWindow = true,
-                    WorkingDirectory = AppState.Current.Root,
-                };
-                if (!string.IsNullOrEmpty(prefix)) psi.ArgumentList.Add(prefix);
-                psi.ArgumentList.Add(script);
-                foreach (var a in SplitArgs(args)) psi.ArgumentList.Add(a);
+                    var psi = new System.Diagnostics.ProcessStartInfo(candidate.Exe)
+                    {
+                        RedirectStandardOutput = true,
+                        RedirectStandardError = true,
+                        UseShellExecute = false,
+                        CreateNoWindow = true,
+                        WorkingDirectory = AppState.Current.Root,
+                    };
+                    if (candidate.Prefix.Length > 0)
+                        psi.ArgumentList.Add(candidate.Prefix);
+                    psi.ArgumentList.Add("-c");
+                    psi.ArgumentList.Add("print('ok')");
 
-                using var proc = System.Diagnostics.Process.Start(psi);
-                if (proc is null)
-                {
-                    last = "无法启动 " + exe;
-                    continue;
+                    using var proc = System.Diagnostics.Process.Start(psi);
+                    if (proc is null) break;
+                    var stdout = proc.StandardOutput.ReadToEnd();
+                    proc.StandardError.ReadToEnd();
+                    proc.WaitForExit();
+                    if (proc.ExitCode == 0 && stdout.Contains("ok")) return candidate;
                 }
-                var stdoutTask = proc.StandardOutput.ReadToEndAsync();
-                var stderrTask = proc.StandardError.ReadToEndAsync();
-                await proc.WaitForExitAsync();
-                var stdout = await stdoutTask;
-                var stderr = await stderrTask;
-
-                if (proc.ExitCode == 0) return (true, stdout.Trim());
-                last = string.IsNullOrWhiteSpace(stderr) ? stdout.Trim() : stderr.Trim();
-            }
-            catch (Exception ex)
-            {
-                last = ex.Message;
+                catch { /* retry, then move on */ }
+                System.Threading.Thread.Sleep(250);
             }
         }
-        return (false, last);
+        return ("python", "");
+    }
+
+    private static async Task<(bool Ok, string Output)> Once(
+        string exe, string prefix, string script, string args)
+    {
+        try
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo(exe)
+            {
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                WorkingDirectory = AppState.Current.Root,
+            };
+            if (prefix.Length > 0) psi.ArgumentList.Add(prefix);
+            psi.ArgumentList.Add(script);
+            foreach (var a in SplitArgs(args)) psi.ArgumentList.Add(a);
+
+            using var proc = System.Diagnostics.Process.Start(psi);
+            if (proc is null) return (false, "无法启动 " + exe);
+
+            var stdoutTask = proc.StandardOutput.ReadToEndAsync();
+            var stderrTask = proc.StandardError.ReadToEndAsync();
+            await proc.WaitForExitAsync();
+            var stdout = await stdoutTask;
+            var stderr = await stderrTask;
+
+            if (proc.ExitCode == 0) return (true, stdout.Trim());
+            var detail = string.IsNullOrWhiteSpace(stderr) ? stdout.Trim() : stderr.Trim();
+            return (false, detail.Length > 0
+                ? detail
+                : "退出码 " + proc.ExitCode + "（进程未能执行）");
+        }
+        catch (Exception ex)
+        {
+            return (false, ex.Message);
+        }
     }
 
     private static IEnumerable<string> SplitArgs(string args)

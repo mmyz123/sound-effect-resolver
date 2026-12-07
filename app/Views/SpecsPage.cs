@@ -16,6 +16,7 @@ public sealed class SpecsPage : UserControl, IRefreshable, ISelectable
     private readonly TreeView _tree = new();
     private readonly TextBlock _countText = new();
     private readonly TextBlock _detailTitle = new();
+    private readonly Button _convertButton;
     private readonly WrapPanel _chipRow = new() { Orientation = Orientation.Horizontal };
     private readonly TextBlock _detailMeta = new();
     private readonly WaveformView _wave = new();
@@ -31,6 +32,18 @@ public sealed class SpecsPage : UserControl, IRefreshable, ISelectable
         _detailTitle.FontWeight = FontWeights.SemiBold;
         _detailTitle.TextWrapping = TextWrapping.Wrap;
         _detailTitle.Text = "未选择产物";
+
+        _convertButton = new Button
+        {
+            Content = "转换格式",
+            Style = (Style)Application.Current.Resources["SoftButton"],
+            Margin = new Thickness(10, 0, 0, 0),
+            Padding = new Thickness(10, 2, 10, 2),
+            FontSize = 11.5,
+            VerticalAlignment = VerticalAlignment.Center,
+            IsEnabled = false,
+        };
+        _convertButton.Click += OnConvertFormat;
 
         _detailMeta.FontSize = 11.5;
         _detailMeta.Foreground = Ui.Res("TextMuted");
@@ -117,7 +130,17 @@ public sealed class SpecsPage : UserControl, IRefreshable, ISelectable
         controls.Children.Add(_revealButton);
 
         var detailStack = new StackPanel();
-        detailStack.Children.Add(_detailTitle);
+
+        // File name with its inline format-conversion action.
+        var titleRow = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        titleRow.Children.Add(_detailTitle);
+        titleRow.Children.Add(_convertButton);
+        detailStack.Children.Add(titleRow);
+
         detailStack.Children.Add(new Border { Margin = new Thickness(0, 8, 0, 0), Child = _chipRow });
         detailStack.Children.Add(_detailMeta);
         detailStack.Children.Add(new Border
@@ -248,6 +271,16 @@ public sealed class SpecsPage : UserControl, IRefreshable, ISelectable
 
         _playButton.IsEnabled = true;
         _revealButton.IsEnabled = true;
+        _convertButton.IsEnabled = true;
+    }
+
+    private void OnConvertFormat(object sender, RoutedEventArgs e)
+    {
+        if (_selected is null) return;
+        new ConvertDialog(_selected.FullPath, _selected.FileName)
+        {
+            Owner = Window.GetWindow(this),
+        }.ShowDialog();
     }
 
     /// <summary>Select a product by full path, relative path, or file name.</summary>

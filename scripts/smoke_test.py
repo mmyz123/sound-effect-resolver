@@ -2328,12 +2328,13 @@ def main():
                   "MainWindow.xaml.cs", "AgentBridge.cs", "Data.cs",
                   "Themes/Tokens.xaml", "Views/OverviewPage.cs",
                   "Views/LibraryPage.cs", "Views/SpecsPage.cs",
-                  "Views/SystemPage.cs", "Views/CheckWindow.cs",
-                  "Controls/WaveformView.cs", "Audio/Audio.cs"]
+                  "Views/ConvertDialog.cs", "Views/SystemPage.cs",
+                  "Views/CheckWindow.cs", "Controls/WaveformView.cs",
+                  "Audio/Audio.cs"]
         missing = [f for f in needed
                    if not os.path.isfile(os.path.join(app_dir, f))]
         check("AS7 WPF console sources are complete",
-              not missing, "missing: " + ", ".join(missing) if missing else "14 files")
+              not missing, "missing: " + ", ".join(missing) if missing else "15 files")
 
         app_xaml = open(os.path.join(app_dir, "App.xaml.cs"), encoding="utf-8").read()
         check("AS8 console forces software rendering",
@@ -2343,6 +2344,30 @@ def main():
         check("AS9 console polls the agent command channel",
               "sfx_console_cmd.json" in bridge and "DispatcherTimer" in bridge
               and "__quit__" in bridge, "bridge present")
+
+        # Format conversion lives inline on the products page, not as its own tab.
+        specs_cs = open(os.path.join(app_dir, "Views", "SpecsPage.cs"),
+                        encoding="utf-8").read()
+        dialog_cs = open(os.path.join(app_dir, "Views", "ConvertDialog.cs"),
+                         encoding="utf-8").read()
+        check("AS10 conversion is an inline action on the products page",
+              "转换格式" in specs_cs and "new ConvertDialog(" in specs_cs
+              and "convert" not in LU.TABS, "inline action")
+        check("AS11 convert dialog delegates to convert_format.py",
+              "convert_format.py" in dialog_cs
+              and "ConvertCommand.ListArgs" in dialog_cs
+              and "ConvertCommand.ConvertArgs" in dialog_cs,
+              "engine delegated")
+        check("AS12 convert dialog keeps --ffmpeg global flag before subcommand",
+              '--ffmpeg \\"' in dialog_cs
+              and dialog_cs.index("Ff(ffmpeg)") < dialog_cs.index('"convert"'),
+              "global flag position")
+        check("AS13 convert dialog asks only for the target format",
+              "DisplayMemberPath" in dialog_cs
+              and "--bitrate" not in dialog_cs
+              and "--sample-rate" not in dialog_cs
+              and "--channels" not in dialog_cs
+              and "--overwrite" in dialog_cs, "format-only dialog")
     except Exception as e:
         check("AS standalone console", False, str(e))
 
@@ -2431,6 +2456,13 @@ def main():
         check("AT11 CLI routes format-conversion intent",
               SFX_AT.route("把这个转成mp3")["tool"] == "convert_format",
               "convert_format")
+
+        # Single-file output into a directory that does not exist yet (the
+        # console's default ~/sfx-converted path needs this).
+        fresh = os.path.join(tmp, "at_fresh", "deep", "clip.ogg")
+        rc = CF.main(["convert", src, "--to", "ogg", "--out", fresh])
+        check("AT12 single-file convert creates parent directory",
+              rc == 0 and os.path.isfile(fresh), "parent created")
     except Exception as e:
         check("AT full-format converter", False, str(e))
 

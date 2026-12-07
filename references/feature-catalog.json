@@ -5,7 +5,7 @@
   "stats": {
   "mcp_tools": 138,
   "cli_routes": 131,
-  "regression_checks": 298,
+  "regression_checks": 302,
     "consistency_checks": 10,
     "procedural_designs": 260,
     "library_clips": 18
@@ -269,7 +269,7 @@
       "highlights": [
         "138 个 MCP 工具，stdio + 回环 HTTP（可选 token）",
         "131 条中英文 CLI 意图路由，统一前端",
-        "298 项冒烟回归 + 10 项一致性自检",
+        "302 项冒烟回归 + 10 项一致性自检",
         "离线可搜索试听页与自包含 HTML 预览",
         "独立 WPF 桌面控制台（软件渲染），Agent 可 open_console 直接拉起并定位视图"
       ]

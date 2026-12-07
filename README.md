@@ -12,7 +12,7 @@
 - 完整质量链：LUFS/dBTP、T60、BWF metadata、可听度、故障注入、伪影检测、A/B 置信度等。
 - 138 个 MCP 工具 + 131 条中英文意图路由，可由 Agent 直接调用。
 - 全格式转换：`convert_format.py` 覆盖 32 种常见音频格式，运行时探测本机 ffmpeg 真实支持的编码器，不虚报能力。
-- 自检闭环：`smoke_test.py`（298 项回归）+ `project_check.py`（10 项一致性检查）。
+- 自检闭环：`smoke_test.py`（302 项回归）+ `project_check.py`（10 项一致性检查）。
 
 ## 目录
 
@@ -77,7 +77,7 @@ python scripts/launch_ui.py          # 启动（首次会自动编译 app/）
 python scripts/launch_ui.py --build  # 只编译不启动
 ```
 
-四个视图：**功能总览**（10 个功能域/亮点/脚本）、**音效库**（18 条真实音效 + 260 条程序化目录，可搜索/看波形/播放/即时渲染试听）、**生成产物**（`specs_output/` 树形浏览与试听）、**系统信息**（规模统计、依赖探测、自检命令）。播放前会按配置插入贴片广告。
+四个视图：**功能总览**（10 个功能域/亮点/脚本）、**音效库**（18 条真实音效 + 260 条程序化目录，可搜索/看波形/播放/即时渲染试听）、**生成产物**（`specs_output/` 树形浏览与试听；文件名旁的「转换格式」按钮弹出格式选择，32 种常用格式互转，输出写到用户目录）、**系统信息**（规模统计、依赖探测、自检命令）。播放前会按配置插入贴片广告。
 
 ### Agent 自动打开界面
 
@@ -129,7 +129,7 @@ specs_output/        已生成的音效包（master / delivery / android_raw）
 
 ```bash
 python scripts/project_check.py --no-copy   # 10 项一致性自检，需 numpy
-python scripts/smoke_test.py                # 298 项回归，需 numpy
+python scripts/smoke_test.py                # 302 项回归，需 numpy
 pre-commit install                          # 可选：提交前自动跑上述门禁
 ```
 

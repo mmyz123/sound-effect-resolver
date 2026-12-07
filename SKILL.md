@@ -776,7 +776,7 @@ Output is a JSON result on stdout: `{source, path, score, license, provider}`.
 - `scripts/smoke_test.py` — one-shot offline regression: synthetic acquire → library hit → generate+write-back → commercial gate → rebuild-embeddings degradation → offline provider → get_sfx delivery. Prints PASS/FAIL, exits non-zero on failure.
 - `scripts/project_check.py` — repository consistency audit: runtime, script syntax, unused and missing imports, MCP registry, CLI routes, SKILL.md tool list, regression baseline, section numbering, `.skill` package contents and user-level copy hashes. Run after every tool/doc change or add `--json` for CI.
 - `scripts/launch_ui.py` — launcher for the standalone WPF console in `app/`; `launch(tab, select)` is the agent entry point (MCP `open_console` / `sfx.py launch_ui`): it focuses an already-running console and switches its view instead of opening a second window; `--build`/`--status`/`--close` for build and control.
-- `app/` — WPF desktop console (native window, software rendered): feature overview, sound library, generated packs and system info, with waveform preview and WAV playback. Reads `references/feature-catalog.json`.
+- `app/` — WPF desktop console (native window, software rendered): feature overview, sound library, generated packs (each file name carries a 转换格式 button that opens a format-only dialog backed by `convert_format.py`, writing to the user's home directory) and system info, with waveform preview and WAV playback. Reads `references/feature-catalog.json`.
 
 ## Library schema
 
